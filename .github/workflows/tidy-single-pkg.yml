@@ -167,6 +167,7 @@ jobs:
         cd /scratch/art-daq/build_\$REPO
 
         spack load --first llvm
+        spack load --first py-six
         spack compiler find
 
         export compiler=\$(spack compiler info clang|grep cxx|grep llvm|awk '{print \$3}'|tail -1)
