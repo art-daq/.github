@@ -108,7 +108,7 @@ jobs:
 
         export CETPKG_J=\$((`cat /proc/cpuinfo|grep processor|tail -1|awk '{print $3}'` + 1))
         export CET_PLUGIN_PATH=\$PWD/lib:\$CET_PLUGIN_PATH
-        export compiler=\$(spack compiler info gcc@13.4.0|grep cxx|awk '{print \$3}')
+        export compiler=\$(spack compiler info gcc@13.4.0|grep cxx|awk '{print \$2}')
         echo "Compiler is \$compiler"
         cp $working_dir/srcs/CMakePresets.json /scratch/art-daq/\$REPO
         echo "Configuring with cmake --preset default /scratch/art-daq/\$REPO -DCMAKE_CXX_COMPILER=\$compiler -Wno-dev"
