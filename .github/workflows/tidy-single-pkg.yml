@@ -161,7 +161,7 @@ jobs:
         cd $working_dir
         source $setup_script || exit 1
 
-        export REPO=$(echo '${{ github.repository }}' | awk -F '/' '{print $2}')
+        export REPO=$(echo '${{ github.repository }}' | awk -F '/' '{print \$2}')
 
         mkdir /scratch/art-daq/build_\$REPO
         cd /scratch/art-daq/build_\$REPO
@@ -169,7 +169,7 @@ jobs:
         spack load --first llvm
         spack compiler find
 
-        export compiler=\$(spack compiler info clang|grep cxx|grep llvm|awk '{print \$3}'|tail -1)
+        export compiler=\$(spack compiler info llvm|grep cxx:|awk '{print \$2}'|tail -1)
         echo "Compiler is \$compiler"
         cp $working_dir/srcs/CMakePresets.json /scratch/${{ github.repository }}
         echo "Configuring with cmake --preset default /scratch/${{ github.repository }} -DCMAKE_CXX_COMPILER=\$compiler -DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
